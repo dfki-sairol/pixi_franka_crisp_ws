@@ -30,23 +30,15 @@ This repository provides a unified, **Pixi-managed** environment for the Franka 
 
 ## 1.1. Prerequisites
 
-### 1.1.1. SSH Key
-Several private repositories are cloned via SSH during setup. Make sure your SSH key is added to your GitHub account before running `pixi run setup`:
-```bash
-# Generate a key if you don't have one
-ssh-keygen -t ed25519 -C "your_email@example.com"
-# Print the public key to copy into GitHub
-cat ~/.ssh/id_ed25519.pub
-```
 
-### 1.1.2. Install Pixi
+### 1.1.1. Install Pixi
 If you haven't installed Pixi yet, run the following command:
 ```bash
 curl -fsSL https://pixi.sh/install.sh | bash
 source ~/.bashrc
 ```
 
-### 1.1.3. Stable Gripper Device Names
+### 1.1.2. Stable Gripper Device Names
 The RH-P12-RN-A grippers enumerate as `/dev/ttyUSB<N>` in random order. Install a udev rule to pin each adapter to a fixed symlink (`/dev/dynamixel_left`, `/dev/dynamixel_right`):
 
 ```bash
