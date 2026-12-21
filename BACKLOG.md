@@ -9,18 +9,18 @@ Open tasks at the top, dated log of done/notable changes below. Newest first.
       CMake caches with `envs/default` paths. `test` already uses the
       `[{task=..., environment="humble"}]` form. Binding `build` the same way would fix the footgun
       but pin the workspace to `humble`; decide how `jazzy` should be built first.
-- [ ] **Make `libfranka` + `franka_robot_state_broadcaster` actually public** — moved to
+- [x] **Make `libfranka` + `franka_robot_state_broadcaster` actually public** — moved to
       `DFKI-SAIROL` on GitHub 2026-08-27, but anonymous https is still denied, so they remain the
       only private deps and still gate *every* profile
       (`workspace.py repos --profile minimal --visibility private`). Flip visibility, then set
       `visibility: public` and switch their urls to https in `config/workspace.yaml`.
-- [ ] **Switch public repos to `https://` in `config/workspace.yaml`** — 12 DFKI-SAIROL repos are
+- [x] **Switch public repos to `https://` in `config/workspace.yaml`** — 12 DFKI-SAIROL repos are
       already public but cloned over SSH, so outside contributors are blocked by transport, not
       permissions.
 - [ ] **Remove `zed_rig_aggregator_node` from `franka_py`** — the launch references are gone from
       this repo, but the package itself still lives in `src/franka_py/zed_rig_aggregator_node`.
       That is the "embedded somewhere" case; deleting it is a change in the `franka_py` repo.
-- [ ] **Check for duplicate package names** — the IAS `franka_robot_state_broadcaster` repo also
+- [x] **Check for duplicate package names** — the IAS `franka_robot_state_broadcaster` repo also
       ships `franka_ros2` and `franka_semantic_components` packages, which `franka_ros2` provides
       too. Verify colcon is picking the intended copy.
 - [ ] **Joint limits in the IK** — `robot_ik_layer` (DLS, no limit handling) keeps pushing a joint
@@ -55,6 +55,37 @@ Open tasks at the top, dated log of done/notable changes below. Newest first.
 
 
 ## Log
+
+### 2026-12-18
+
+### Check for duplicate package names
+- **Problem:**  — the IAS `franka_robot_state_broadcaster` repo also
+      ships `franka_ros2` and `franka_semantic_components` packages, which `franka_ros2` provides
+      too. Verify colcon is picking the intended copy.
+
+- **Solution:** pixi run -e humble colcon list --base-paths src | grep -E '^(franka_semantic_components|franka_ros2)\s'
+      franka_ros2     src/franka_ros2/franka_ros2     (ros.ament_cmake)
+      franka_semantic_components      src/franka_ros2/franka_semantic_components      (ros.ament_cmake)
+
+      grep CMAKE_HOME_DIRECTORY build/franka_semantic_components/CMakeCache.txt build/franka_ros2/CMakeCache.txt
+      build/franka_semantic_components/CMakeCache.txt:CMAKE_HOME_DIRECTORY:INTERNAL=/home/lewerkzeugkasten/projects/fabi/pixi_franka_crisp_ws/src/franka_ros2/franka_semantic_components
+      build/franka_ros2/CMakeCache.txt:CMAKE_HOME_DIRECTORY:INTERNAL=/home/lewerkzeugkasten/projects/fabi/pixi_franka_crisp_ws/src/franka_ros2/franka_ros2
+
+### 2026-12-11
+
+#### `libfranka` + `franka_robot_state_broadcaster` moved to GitHub
+- **Problem:** 
+      - Switch public repos to `https://` in `config/workspace.yaml`** — 12 DFKI-SAIROL repos are
+      already public but cloned over SSH, so outside contributors are blocked by transport, not
+      permissions.
+
+      - Make `libfranka` + `franka_robot_state_broadcaster` actually public** — moved to
+      `DFKI-SAIROL` on GitHub 2026-08-27, but anonymous https is still denied, so they remain the
+      only private deps and still gate *every* profile
+      (`workspace.py repos --profile minimal --visibility private`). Flip visibility, then set
+      `visibility: public` and switch their urls to https in `config/workspace.yaml`.
+- **Solution:** Changed franka_meta_quest to public and chnaged the URL#s and visibaliaty of all repos in config/workspace.yaml
+
 
 ### 2026-11-23
 
